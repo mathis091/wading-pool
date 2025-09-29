@@ -1,0 +1,2 @@
+sentence = "Bonjour comment ca va aujourd'hui ?"
+print(sentence)
