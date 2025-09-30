@@ -1,11 +1,9 @@
 iterations = 1000000
-pi = 0
-nominateur = 3
-denominateur = 1
+fraction = 0.0
 
-for i in range(iterations):
-    6 += pow(i, 2) / denominateur
-    denominateur += 2
-    i + 2
+for i in range(2*iterations -1, 0, -2):
+    fraction = (i * i) / (6 + fraction)
+    # print(fraction)
 
-print(format(pi - 3, ".6f"))
+pi = 3 + fraction
+print(format(pi,'.6f'))
