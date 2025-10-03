@@ -1,8 +1,8 @@
 def compute(n):
-    result = 0
-    for i in range(1, n + 1):
-        result += i
-
-    return result
-
-print(compute(42))
+    if n == 1:
+        return 1
+    else:
+        result = n + compute(n - 1)
+        return result
+    
+print(compute(2))

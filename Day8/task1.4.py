@@ -1,0 +1,1 @@
+print(any([False, True, False, False]))
