@@ -1,6 +1,6 @@
 def my_count(start=0, stop=None, step=1):
     if stop < start:
-        return "Le stop doit etre supérieur au start"
+        print("Le stop doit etre supérieur au start")
     if stop is None:
         stop = start
         start = 0
