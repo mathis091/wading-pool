@@ -42,7 +42,9 @@ def number_to_words(n):
         elif i in tens:
             words.append(tens[i])
         else:
-            if i <= 99:
+            if i == 1000:
+                words.extend(["one", "thousand"])
+            elif i <= 99:
                 ten = i // 10 * 10
                 unit = i % 10
                 words.extend([tens[ten], units[unit]])
@@ -55,20 +57,22 @@ def number_to_words(n):
                 if rest != 0:
                     words.append("and")
                     if rest in teens:
-                        words.append(tens[ten])
-                    if unit != 0:
-                        words.append(units[unit])
-            elif i == 1000:
-                words.extend("one", "thousand")
+                        words.append(teens[rest])
+                    else:
+                        if ten == 0:
+                            words.append(units[unit])
+                        elif unit == 0:
+                            words.append(tens[ten])
+                        else:
+                            words.extend([tens[ten], units[unit]])
 
     return words
 
 def count_letters(n):
     count = 0
     for i in n:
-        i = i.replace("-", "").replace(" ", "")
         count += len(i)
     print(count)
 
-print(number_to_words(115))
-count_letters(number_to_words(101))
+# print(number_to_words(1000))
+count_letters(number_to_words(1000))
